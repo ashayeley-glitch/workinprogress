@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Resource Levelling Agent — Backend Design Skill</title>
+  <meta name="description" content="Authoritative backend architecture, data models, API contracts, and service boundaries for the Smart Resource Levelling Agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ───────────── SIDEBAR NAV ───────────── -->
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-title">Resource Levelling</div>
+        <div class="brand-sub">Backend Design Skill</div>
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#overview" class="nav-link active" data-section="overview">
+        <span class="nav-icon">🗺</span> Overview
+      </a></li>
+      <li><a href="#stack" class="nav-link" data-section="stack">
+        <span class="nav-icon">🧱</span> Tech Stack
+      </a></li>
+      <li><a href="#schema" class="nav-link" data-section="schema">
+        <span class="nav-icon">🗄</span> Database Schema
+      </a></li>
+      <li><a href="#api" class="nav-link" data-section="api">
+        <span class="nav-icon">🔌</span> API Design
+      </a></li>
+      <li><a href="#algorithm" class="nav-link" data-section="algorithm">
+        <span class="nav-icon">⚙️</span> Algorithm
+      </a></li>
+      <li><a href="#llm" class="nav-link" data-section="llm">
+        <span class="nav-icon">🤖</span> LLM Integration
+      </a></li>
+      <li><a href="#rbac" class="nav-link" data-section="rbac">
+        <span class="nav-icon">🔐</span> RBAC
+      </a></li>
+      <li><a href="#caching" class="nav-link" data-section="caching">
+        <span class="nav-icon">⚡</span> Caching
+      </a></li>
+      <li><a href="#pipeline" class="nav-link" data-section="pipeline">
+        <span class="nav-icon">🔄</span> Data Pipeline
+      </a></li>
+      <li><a href="#errors" class="nav-link" data-section="errors">
+        <span class="nav-icon">🚨</span> Error Handling
+      </a></li>
+      <li><a href="#env" class="nav-link" data-section="env">
+        <span class="nav-icon">🌿</span> Environment
+      </a></li>
+      <li><a href="#testing" class="nav-link" data-section="testing">
+        <span class="nav-icon">✅</span> Testing
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">v1.0 · March 2026</div>
+  </nav>
+
+  <!-- ───────────── HAMBURGER ───────────── -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ───────────── MAIN CONTENT ───────────── -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section id="overview" class="section hero-section">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Backend Design Skill · v1.0</div>
+        <h1 class="hero-title">Smart Resource<br/>Levelling Agent</h1>
+        <p class="hero-sub">
+          Authoritative reference for engineers building, extending, or integrating with the backend layer.
+          Covers data models, API contracts, optimization algorithm, LLM integration, and service boundaries.
+        </p>
+        <div class="hero-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🗄</div>
+            <div class="pillar-label">Store</div>
+            <div class="pillar-desc">Employee, skill &amp; allocation data</div>
+          </div>
+          <div class="pillar-arrow">→</div>
+          <div class="pillar">
+            <div class="pillar-icon">⚙️</div>
+            <div class="pillar-label">Compute</div>
+            <div class="pillar-desc">Constraint-satisfaction optimizer</div>
+          </div>
+          <div class="pillar-arrow">→</div>
+          <div class="pillar">
+            <div class="pillar-icon">🤖</div>
+            <div class="pillar-label">Serve</div>
+            <div class="pillar-desc">AI-enriched results via REST</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="stack" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 1</span>
+        <h2>Technology Stack</h2>
+        <p>Carefully chosen for async-first APIs, relational integrity, and LLM-ready pipelines.</p>
+      </div>
+      <div class="stack-grid" id="stack-grid"></div>
+    </section>
+
+    <!-- DATABASE SCHEMA -->
+    <section id="schema" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 2</span>
+        <h2>Database Schema</h2>
+        <p>PostgreSQL 16 · six core tables + one computed view.</p>
+      </div>
+      <div class="schema-erd">
+        <div class="erd-canvas" id="erd-canvas"></div>
+      </div>
+      <div class="code-tabs" id="schema-tabs">
+        <div class="tabs-header" id="schema-tab-header"></div>
+        <div class="tabs-body" id="schema-tab-body"></div>
+      </div>
+    </section>
+
+    <!-- API DESIGN -->
+    <section id="api" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 3</span>
+        <h2>API Design</h2>
+        <p>Base path <code>/api/v1</code> · Bearer JWT on all routes except <code>/auth/login</code>.</p>
+      </div>
+      <div class="api-groups" id="api-groups"></div>
+    </section>
+
+    <!-- ALGORITHM -->
+    <section id="algorithm" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 4</span>
+        <h2>Optimization Algorithm</h2>
+        <p>Greedy constraint-satisfaction with weighted scoring.</p>
+      </div>
+      <div class="algo-layout">
+        <div class="algo-score-card">
+          <h3>Scoring Function</h3>
+          <div class="score-formula">
+            <div class="formula-row">
+              <span class="formula-weight w65">65%</span>
+              <span class="formula-label">Skill Match Ratio</span>
+              <div class="formula-bar"><div class="formula-fill" style="width:65%"></div></div>
+            </div>
+            <div class="formula-plus">+</div>
+            <div class="formula-row">
+              <span class="formula-weight w35">35%</span>
+              <span class="formula-label">Capacity Headroom</span>
+              <div class="formula-bar"><div class="formula-fill" style="width:35%"></div></div>
+            </div>
+            <div class="formula-equals">= Score (0-100)</div>
+          </div>
+          <div class="hard-constraint">
+            <div class="constraint-badge">Hard Constraint</div>
+            <p>Exclude if <code>current_util ≥ max_util</code></p>
+          </div>
+        </div>
+        <div class="algo-steps-card">
+          <h3>Team Assembly Steps</h3>
+          <ol class="algo-steps">
+            <li>
+              <div class="step-num">1</div>
+              <div>
+                <strong>Pool candidates</strong>
+                <p>Fetch all active employees (or explicit pool) with utilization map.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div>
+                <strong>Score &amp; filter</strong>
+                <p>Apply <code>scoreEmployee()</code>, discard anyone at/above ceiling.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div>
+                <strong>Greedy skill cover (Pass 1)</strong>
+                <p>Iterate required skills, pick best uncovered candidate per gap.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">4</div>
+              <div>
+                <strong>Score-fill remaining (Pass 2)</strong>
+                <p>Fill open seats from sorted list by composite score.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">5</div>
+              <div>
+                <strong>AI narrative</strong>
+                <p>Call Claude to generate PM-readable explanation (cached 1 hr).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <pre class="code-block lang-ts"><code id="algo-code"></code></pre>
+    </section>
+
+    <!-- LLM INTEGRATION -->
+    <section id="llm" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 5</span>
+        <h2>LLM Integration</h2>
+        <p>Claude <code>claude-sonnet-4-20250514</code> powers two AI capabilities.</p>
+      </div>
+      <div class="llm-cards">
+        <div class="llm-card">
+          <div class="llm-card-icon">📄</div>
+          <h3>CV / Resume Parser</h3>
+          <p>Extracts structured skill data from raw CV text. Returns skill name, years of experience, and confidence score (0–1).</p>
+          <div class="llm-flow">
+            <div class="llm-node">CV Text</div>
+            <div class="llm-arrow">→</div>
+            <div class="llm-node accent">Claude API</div>
+            <div class="llm-arrow">→</div>
+            <div class="llm-node">JSON Skills</div>
+          </div>
+          <pre class="code-block lang-ts mini"><code id="resume-code"></code></pre>
+        </div>
+        <div class="llm-card">
+          <div class="llm-card-icon">✍️</div>
+          <h3>Narrative Generator</h3>
+          <p>Produces PM-readable team explanations. Redis-cached for 1 hour to cut API spend on identical inputs.</p>
+          <div class="llm-flow">
+            <div class="llm-node">Team + Params</div>
+            <div class="llm-arrow">→</div>
+            <div class="llm-node">Redis?</div>
+            <div class="llm-arrow">→</div>
+            <div class="llm-node accent">Claude API</div>
+            <div class="llm-arrow">→</div>
+            <div class="llm-node">Narrative</div>
+          </div>
+          <pre class="code-block lang-ts mini"><code id="narrative-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- RBAC -->
+    <section id="rbac" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 6</span>
+        <h2>RBAC Roles</h2>
+        <p>JWT RS256 · four personas · field-level enforcement.</p>
+      </div>
+      <div class="rbac-table-wrap">
+        <table class="rbac-table" id="rbac-table"></table>
+      </div>
+      <div class="jwt-sample">
+        <div class="jwt-label">JWT Payload shape</div>
+        <pre class="code-block lang-json"><code>{
+  "sub": "employee-uuid",
+  "role": "pm",
+  "iat": 1710000000,
+  "exp": 1710003600
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- CACHING -->
+    <section id="caching" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 7</span>
+        <h2>Caching Strategy</h2>
+        <p>Redis 7 · four cache domains with defined TTLs and invalidation triggers.</p>
+      </div>
+      <div class="cache-cards" id="cache-cards"></div>
+    </section>
+
+    <!-- DATA PIPELINE -->
+    <section id="pipeline" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 8</span>
+        <h2>Data Pipeline</h2>
+        <p>node-cron orchestrated sync and feedback loops.</p>
+      </div>
+      <div class="pipeline-timeline">
+        <div class="pipeline-job">
+          <div class="pipeline-time">02:00 · Daily</div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-details">
+            <h3>Nightly HRMS Sync</h3>
+            <ol>
+              <li>Run <code>hrms-sync.py</code></li>
+              <li>Upsert employees &amp; allocations</li>
+              <li>Refresh <code>employee_utilization</code> view</li>
+              <li>Invalidate <code>util:snapshot</code> cache</li>
+            </ol>
+          </div>
+        </div>
+        <div class="pipeline-job">
+          <div class="pipeline-time">09:00 · Monday</div>
+          <div class="pipeline-connector"></div>
+          <div class="pipeline-details">
+            <h3>Weekly Scoring Weight Review</h3>
+            <ol>
+              <li>Aggregate feedback from past 7 days</li>
+              <li>Compute override rate per skill category</li>
+              <li>If override rate &gt; 20% → alert admin for manual review</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERROR HANDLING -->
+    <section id="errors" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 9</span>
+        <h2>Error Handling</h2>
+        <p>Consistent JSON error envelope across all endpoints.</p>
+      </div>
+      <div class="error-layout">
+        <div class="error-codes-list">
+          <h3>Standard Error Codes</h3>
+          <div class="error-codes" id="error-codes"></div>
+        </div>
+        <div class="error-sample">
+          <h3>Error Envelope</h3>
+          <pre class="code-block lang-json"><code>{
+  "error": {
+    "code": "CONSTRAINT_VIOLATION",
+    "message": "No eligible candidates found
+within utilization ceiling of 85%.",
+    "details": {
+      "excluded_count": 4,
+      "reason": "over_ceiling"
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENVIRONMENT -->
+    <section id="env" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 10</span>
+        <h2>Environment Variables</h2>
+        <p>Required configuration for all deployment environments.</p>
+      </div>
+      <div class="env-grid" id="env-grid"></div>
+    </section>
+
+    <!-- TESTING -->
+    <section id="testing" class="section">
+      <div class="section-header">
+        <span class="section-tag">Layer 11</span>
+        <h2>Testing Checklist</h2>
+        <p>Unit, integration, and load tests. Click items to mark done.</p>
+      </div>
+      <div class="test-groups" id="test-groups"></div>
+      <div class="test-progress">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span id="progress-count">0 / 9</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Smart Resource Levelling Agent — Backend Design Skill — v1.0 — March 2026
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
