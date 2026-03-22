@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Flux - AI Resource Agent</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-overlay"></div>
+    <nav>
+        <div class="logo">QUANTUM<span>FLUX</span></div>
+        <div class="nav-links">
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Resources</a>
+            <a href="#">Analytics</a>
+            <a href="#">Settings</a>
+        </div>
+        <div class="user-profile">
+            <div class="avatar"></div>
+            <span>System Administrator</span>
+        </div>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Resource <span>Levelling</span> Agent</h1>
+            <p>Predictive optimization for industrial resource allocation.</p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="glass-card stat-card">
+                <div class="card-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                <h3>Total Capacity</h3>
+                <div class="value">94.2%</div>
+                <div class="trend positive">+2.4% last hour</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="card-icon violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+                <h3>Active Tasks</h3>
+                <div class="value">128</div>
+                <div class="trend">System Stable</div>
+            </div>
+            <div class="glass-card stat-card glow-blue">
+                <div class="card-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+                <h3>Energy Usage</h3>
+                <div class="value">14.8MWh</div>
+                <div class="trend negative">-5.1% optimized</div>
+            </div>
+            <div class="glass-card stat-card glow-violet">
+                <div class="card-icon violet"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                <h3>System Health</h3>
+                <div class="value">Optimum</div>
+                <div class="trend positive">Integrity 100%</div>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="glass-card large-card">
+                <div class="card-header">
+                    <h3>Real-time Resource Allocation</h3>
+                    <div class="actions">
+                        <button class="btn btn-sm">Day</button>
+                        <button class="btn btn-sm active">Week</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="grid-viz">
+                        <!-- Simulated Grid Nodes -->
+                        <div class="node pulse-blue" style="top: 20%; left: 10%;"></div>
+                        <div class="node pulse-violet" style="top: 40%; left: 30%;"></div>
+                        <div class="node pulse-blue" style="top: 70%; left: 20%;"></div>
+                        <div class="node pulse-violet" style="top: 30%; left: 60%;"></div>
+                        <div class="node pulse-blue" style="top: 60%; left: 80%;"></div>
+                        <svg class="connections" width="100%" height="100%">
+                            <line x1="10%" y1="20%" x2="30%" y2="40%" stroke="rgba(59, 130, 246, 0.2)" stroke-width="1" />
+                            <line x1="30%" y1="40%" x2="60%" y2="30%" stroke="rgba(139, 92, 246, 0.2)" stroke-width="1" />
+                            <line x1="60%" y1="30%" x2="80%" y2="60%" stroke="rgba(59, 130, 246, 0.2)" stroke-width="1" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card side-card">
+                <h3>Agent Status</h3>
+                <ul class="status-list">
+                    <li>
+                        <span class="status-dot online"></span>
+                        <div class="status-info">
+                            <span class="name">Optim-Alpha</span>
+                            <span class="desc">Calculated 42 paths</span>
+                        </div>
+                        <div class="load-bar"><div class="fill" style="width: 75%;"></div></div>
+                    </li>
+                    <li>
+                        <span class="status-dot online"></span>
+                        <div class="status-info">
+                            <span class="name">Sync-Delta</span>
+                            <span class="desc">Syncing with Grid</span>
+                        </div>
+                        <div class="load-bar"><div class="fill" style="width: 45%;"></div></div>
+                    </li>
+                    <li>
+                        <span class="status-dot waiting"></span>
+                        <div class="status-info">
+                            <span class="name">Proto-Gamma</span>
+                            <span class="desc">Standby mode</span>
+                        </div>
+                        <div class="load-bar"><div class="fill" style="width: 10%;"></div></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
